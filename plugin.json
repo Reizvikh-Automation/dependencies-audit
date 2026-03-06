@@ -1,0 +1,28 @@
+{
+  "name": "dependency-audit-automation",
+  "displayName": "Dependency Audit Automation",
+  "description": "Weekly automated dependency audit — scans package.json for vulnerabilities, analyzes severity, and updates packages to latest stable versions with a PR.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Your Name",
+    "email": "your-email@example.com"
+  },
+  "homepage": "https://github.com/YOUR_USERNAME/dependency-audit-automation",
+  "repository": "https://github.com/YOUR_USERNAME/dependency-audit-automation",
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "dependencies",
+    "audit",
+    "npm",
+    "vulnerabilities",
+    "automation",
+    "package-json",
+    "updates",
+    "weekly"
+  ],
+  "skills": "./skills/",
+  "agents": "./agents/",
+  "rules": "./rules/",
+  "commands": "./commands/"
+}

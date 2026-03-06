@@ -1,0 +1,38 @@
+---
+name: dependency-management
+description: Enforces safe dependency management practices during audits and updates.
+globs:
+  - "package.json"
+  - "package-lock.json"
+  - "yarn.lock"
+  - "pnpm-lock.yaml"
+---
+
+# Dependency Management Rules
+
+When modifying `package.json` or lockfiles, always follow these rules:
+
+## Version Constraints
+
+- Preserve the existing semver range operator (`^`, `~`, or exact) for each dependency unless a security advisory specifically requires pinning.
+- Never introduce pre-release versions (alpha, beta, rc, canary, next) into production dependencies.
+- For `devDependencies`, pre-release versions are acceptable only if explicitly requested by the developer.
+
+## Update Safety
+
+- Always run the project's test suite after modifying dependencies.
+- If tests fail after updating a package, revert that single package to its prior version before continuing.
+- Never remove a dependency as part of an audit — only update or flag it.
+- Commit lockfile changes alongside `package.json` changes in the same commit.
+
+## Audit Reporting
+
+- Every audit run must produce a `DEPENDENCY_AUDIT_REPORT.md` at the repository root.
+- The report must include the date, vulnerability summary, updates applied, updates skipped, and manual review recommendations.
+- Use a consistent Markdown table format for vulnerability and update listings.
+
+## Monorepo Handling
+
+- In monorepos, audit each workspace independently.
+- Produce a unified report that clearly labels which workspace each finding belongs to.
+- Shared dependencies in the root `package.json` are audited separately.
